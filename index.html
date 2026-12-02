@@ -761,13 +761,13 @@ main>section#works{padding-top:72px}
 @media (min-width:561px) and (max-width:1100px){.fv-card .fv-bird{right:-8px}}
 
 /* 2026-12 追加：もっと見る */
-#origTiles.is-collapsed .more-hide{display:none}
+#origTiles.is-collapsed .more-hide,#faqList.is-collapsed .more-hide{display:none}
 .more-wrap{text-align:center;margin:18px 0 0}
 .more-btn{font:inherit;font-weight:700;font-size:14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:10px 28px;cursor:pointer}
 .more-btn:hover{background:var(--navy);color:#fff}
-#origTiles.is-opening .more-hide{animation:moreIn .5s ease both}
+#origTiles.is-opening .more-hide,#faqList.is-opening .more-hide{animation:moreIn .5s ease both}
 @keyframes moreIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#origTiles.is-opening .more-hide{animation:none}}
+@media (prefers-reduced-motion:reduce){#origTiles.is-opening .more-hide,#faqList.is-opening .more-hide{animation:none}}
 /* 2026-12 追加：スマホの拡大表示（A′-1） */
 #lb .lb-sp{display:none}
 dialog#lb:focus{outline:none}
@@ -793,8 +793,25 @@ html dialog#lb{width:90vw;height:84vh;height:calc(100dvh - 100px)}
 #lb .lb-wk{display:flex;gap:8px}
 #lb .lb-wk button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:12px 0;border:0;border-radius:999px;background:var(--navy);color:#fff;cursor:pointer}
 }
+
+
+/* 2026-12 追加：よくあるご質問（アコーディオン・PCは2列） */
+.faq{display:block;margin:0 0 8px}
+.faq-i{border-bottom:1px solid #dfe1ea}
+.faq-i summary{list-style:none;display:flex;gap:12px;align-items:baseline;padding:12px 2px;cursor:pointer;font-weight:500;font-size:14px;line-height:1.6}
+.faq-i summary::-webkit-details-marker{display:none}
+.faq-ic{flex:none;width:1.2em;color:var(--navy);font-weight:700;font-size:17px;line-height:1;font-family:inherit}
+.faq-q{flex:1}
+.faq-pl{flex:none;width:12px;height:12px;position:relative;align-self:center}
+.faq-pl::before,.faq-pl::after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.5px;border-radius:1px;background:var(--navy);transition:transform .2s}
+.faq-pl::after{transform:rotate(90deg)}
+.faq-i[open] .faq-pl::after{transform:rotate(0)}
+.faq-a{position:relative;margin:0 0 14px;padding:10px 14px 10px 42px;font-size:13.5px;line-height:1.8;background:var(--soft);border-radius:10px;font-weight:400}
+.faq-a::before{content:"A";position:absolute;left:14px;top:9px;color:#d2667a;font-weight:700;font-size:17px;line-height:1.5}
+@media (min-width:821px){.faq{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}}
 </style>
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
  "@context": "https://schema.org",
  "@graph": [
   {
@@ -2012,9 +2029,80 @@ html dialog#lb{width:90vw;height:84vh;height:calc(100dvh - 100px)}
      }
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://www.miaco.jp/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "お仕事の料金はどのくらいですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ご予算の中で頑張ります。まずはご予算と、描いてほしい内容をお聞かせください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "急ぎのご依頼（短い納期）も受けていますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、ご相談ください。希望の納期をお知らせいただければ、対応できるかどうかをお返事します。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "海外からのご依頼や、英語でのやり取りはできますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、承ります。これまでに韓国・香港・台湾のお客様からご依頼をいただいています。やり取りは翻訳ツールを使って行います。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "「10分人物画」を、店舗や企業のイベントに呼べますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、承ります。お客様のその日のファッションを、目の前で10分で描くライブペイントです。銀座ロフトでは2年連続で全枠完売しました。来場のきっかけづくりや、お店のにぎわいづくりにお使いください。日程や場所などの条件によって変わりますので、まずはご相談ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "アナログの原画は買えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "はい、展示の会場で原画を販売しています。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "「10分人物画」はどうやって予約できますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "イベントの時期になったら、私のSNSからWebで事前予約できます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "グッズはどこで買えますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "展示の会場で買えます。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "今後の展示や出展の予定は？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2027年度の予定はまだ決まっていませんが、いろいろやりたいと思っています！決まったら、このサイトのNEWSでお知らせします。"
+     }
+    }
+   ]
   }
  ]
-}</script>
+}
+</script>
 
 </head>
 <body>
@@ -2157,10 +2245,12 @@ html dialog#lb{width:90vw;height:84vh;height:calc(100dvh - 100px)}
 <section id="contact"><div class="wrap stack">
 <div class="h"><h2>CONTACT</h2><span>お仕事のご依頼</span></div>
 <h3 class="sub"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg>できること</h3>
-<ul class="uses"><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>商業施設・イベント</b><span>キービジュアル、サイネージ、ポスター</span><span class="ex">実績：<a href="#tokyodome">東京ドームシティ</a>／<a href="#loft">GINZA LOFT</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg>書籍・雑誌</b><span>装画、表紙、誌面カット、実用書</span><span class="ex">実績：<a href="#w-tokyohoki-healthcare">東京法規出版</a>／<a href="#w-feerique-gateau-book">フェアリックガトー</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>WEB記事・メディア</b><span>記事メインビジュアル、カットイラスト</span><span class="ex">実績：<a href="#w-kokoko-manabi-1">マガジンハウス</a>／<a href="#w-helico">アイセイ薬局</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>グッズ・プロダクト</b><span>パッケージ、雑貨、子ども向け製品</span><span class="ex">実績：<a href="#rootote">ROOTOTE</a>／<a href="#loft">GINZA LOFT</a>／<a href="#w-sharp-aquos">シャープ</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>漫画</b><span>ルポ漫画、PRコミック</span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l2 2-9 9-2-2z"/><path d="M10 12c-3-.5-5 1.5-5 4 0 1.5-1 2.5-2 3 3 1.5 7 1 8-2 .4-1.4 0-3-1-5z"/></svg>ライブペイント</b><span>「10分人物画」店舗・イベント出張</span><span class="ex">実績：<a href="#loft">GINZA LOFT</a></span></li></ul>
+<ul class="uses"><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v1.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>商業施設・イベント</b><span>キービジュアル、サイネージ、ポスター</span><span class="ex">実績：<a href="#tokyodome">東京ドームシティ</a>／<a href="#loft">GINZA LOFT</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg>書籍・雑誌</b><span>装画、表紙、誌面カット、実用書</span><span class="ex">実績：<a href="#w-tokyohoki-healthcare">東京法規出版</a>／<a href="#w-feerique-gateau-book">フェアリックガトー</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>WEB記事・メディア</b><span>記事メインビジュアル、カットイラスト</span><span class="ex">実績：<a href="#w-kokoko-manabi-1">マガジンハウス</a>／<a href="#w-helico">アイセイ薬局</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>グッズ・プロダクト</b><span>パッケージ、雑貨、子ども向け製品</span><span class="ex">実績：<a href="#rootote">ROOTOTE</a>／<a href="#loft">GINZA LOFT</a>／<a href="#w-sharp-aquos">シャープ</a></span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>漫画</b><span>ルポ漫画、PRコミック</span></li><li><b><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3l2 2-9 9-2-2z"/><path d="M10 12c-3-.5-5 1.5-5 4 0 1.5-1 2.5-2 3 3 1.5 7 1 8-2 .4-1.4 0-3-1-5z"/></svg>ライブペイント</b><span>「10分人物画」店舗・イベント出張</span><span class="ex">実績：<a href="#loft">GINZA LOFT</a>／2025年のソウルの個展でも開催</span></li></ul>
 <h3 class="sub"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19.5" cy="12" r="2.3"/><path d="M6.8 12h2.9M14.3 12h2.9"/></svg>主なご依頼の流れ</h3>
 <ol class="flow"><li><b>メールでご連絡</b><span>下の「お問い合わせ」にあるメールアドレスまで、ご依頼内容を分かる範囲でお送りください。</span></li><li><b>お打ち合わせ</b><span>内容を確認し、対面またはオンラインでお打ち合わせします。</span></li><li><b>ラフのご確認</b><span>ラフをお送りしますので、ご確認ください。修正は2〜3回までとさせていただいています。</span></li><li><b>本制作・納品</b><span>ラフ確定後に本制作を行い、jpg／png／psd／ai形式で納品します。</span></li><li><b>ご請求</b><span>納品後に請求書をお送りします。</span></li></ol>
 <p class="flow-note">※ 上記は一例です。ご依頼の内容によって進め方が変わることがありますので、お気軽にご相談ください。</p>
+<h3 class="sub"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><circle cx="12" cy="14" r=".6"/></svg>よくあるご質問</h3>
+<div class="faq" id="faqList"><div class="faq-col"><details class="faq-i" data-n="1"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">お仕事の料金はどのくらいですか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">ご予算の中で頑張ります。まずはご予算と、描いてほしい内容をお聞かせください。</p></details><details class="faq-i" data-n="2"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">急ぎのご依頼（短い納期）も受けていますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">はい、ご相談ください。希望の納期をお知らせいただければ、対応できるかどうかをお返事します。</p></details><details class="faq-i" data-n="3"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">海外からのご依頼や、英語でのやり取りはできますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">はい、承ります。これまでに韓国・香港・台湾のお客様からご依頼をいただいています。やり取りは翻訳ツールを使って行います。</p></details><details class="faq-i" data-n="4"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">「10分人物画」を、店舗や企業のイベントに呼べますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">はい、承ります。お客様のその日のファッションを、目の前で10分で描くライブペイントです。銀座ロフトでは2年連続で全枠完売しました。来場のきっかけづくりや、お店のにぎわいづくりにお使いください。日程や場所などの条件によって変わりますので、まずはご相談ください。</p></details></div><div class="faq-col"><details class="faq-i" data-n="5"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">アナログの原画は買えますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">はい、展示の会場で原画を販売しています。</p></details><details class="faq-i" data-n="6"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">「10分人物画」はどうやって予約できますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">イベントの時期になったら、私のSNSからWebで事前予約できます。</p></details><details class="faq-i" data-n="7"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">グッズはどこで買えますか？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">展示の会場で買えます。</p></details><details class="faq-i" data-n="8"><summary><span class="faq-ic" aria-hidden="true">Q</span><span class="faq-q">今後の展示や出展の予定は？</span><span class="faq-pl" aria-hidden="true"></span></summary><p class="faq-a">2027年度の予定はまだ決まっていませんが、いろいろやりたいと思っています！決まったら、このサイトのNEWSでお知らせします。</p></details></div></div>
 <h3 class="sub"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>お問い合わせ</h3>
 <div class="mailbox">
 <div><p class="mail-lead">ご依頼・ご相談はメールで。次の項目が分かる範囲でお書きください。</p>
@@ -2259,8 +2349,10 @@ dlg.querySelector('.sp-wn').onclick=()=>{if(works){openWork(wi+1);count('sp-work
  st.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;},{passive:true});
  st.addEventListener('touchend',e=>{if(sx==null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5&&items.length>1){go(dx<0?1:-1);count('sp-swipe');}},{passive:true});}
-// 2026-12 追加：オリジナルの「もっと見る」
-{const mb=document.getElementById('moreOrig'),ot=document.getElementById('origTiles');if(mb)mb.onclick=()=>{ot.querySelectorAll('.more-hide').forEach((f,k)=>f.style.animationDelay=Math.min(k,12)*40+'ms');ot.classList.remove('is-collapsed');ot.classList.add('is-opening');mb.setAttribute('aria-expanded','true');mb.parentNode.remove();count('more-orig');};}
+// 2026-12 追加：よくあるご質問を開いた回数を数える
+document.querySelectorAll('.faq-i').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)count('faq-open-'+d.dataset.n);}));
+// 2026-12 追加：「もっと見る」（オリジナル作品・よくあるご質問）
+[['moreOrig','origTiles','more-orig']].forEach(([b,t,ev])=>{const mb=document.getElementById(b),ot=document.getElementById(t);if(mb)mb.onclick=()=>{ot.querySelectorAll('.more-hide').forEach((f,k)=>f.style.animationDelay=Math.min(k,12)*40+'ms');ot.classList.remove('is-collapsed');ot.classList.add('is-opening');mb.setAttribute('aria-expanded','true');mb.parentNode.remove();count(ev);};});
 
 // PICKUP：サムネ付きのギャラリー
 document.querySelectorAll('.hl-card').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!HL[a.dataset.hl])return;
